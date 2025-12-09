@@ -1,0 +1,223 @@
+:root {
+  --bg: #0f172a;
+  --surface: #111827;
+  --text: #e5e7eb;
+  --accent: #60a5fa;
+}
+
+.hidden { display: none !important; }
+
+* { box-sizing: border-box; }
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;   
+  justify-content: center; 
+  min-height: 100vh;
+  margin: 0;
+  background: #f9fafb;
+  font-family: system-ui, sans-serif;
+  position: relative;
+  overflow: hidden; 
+  background-color: rgb(209, 255, 221);
+}
+
+.spacing-block {
+  padding-top: 500px;
+}
+
+.caption {
+  top: 20% !important;
+  position: inherit !important;
+}
+
+.header-image {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,0.6))
+          drop-shadow(0 0 20px rgba(0, 200, 255, 0.7));
+}
+
+.header-image:first-of-type {
+  z-index: 1;
+  animation: growIn 2s ease forwards;
+}
+
+.header-image:last-of-type {
+  z-index: 2;
+  animation: fadeOverlay 2s ease 1s forwards;
+}
+
+@keyframes growIn {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOverlay {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+
+
+.caption {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  color: #ffffff;
+
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  text-shadow: 0 0 10px rgba(0, 255, 106, 0.8),
+               0 0 20px rgba(120, 236, 116, 0.6),
+               0 0 40px rgba(0, 198, 255, 0.4);
+
+  animation: glowPulse 3s infinite alternate;
+  margin-top: 1rem;
+}
+
+@keyframes glowPulse {
+  from {
+    text-shadow: 0 0 10px rgba(0, 198, 255, 0.8),
+                 0 0 20px rgba(0, 198, 255, 0.6),
+                 0 0 40px rgba(0, 198, 255, 0.4);
+    transform: scale(1);
+  }
+  to {
+    text-shadow: 0 0 20px rgba(0, 198, 255, 1),
+                 0 0 40px rgba(0, 198, 255, 0.8),
+                 0 0 60px rgba(0, 198, 255, 0.6);
+    transform: scale(1.05);
+  }
+}
+
+#initial-content {
+  cursor: pointer;
+}
+
+
+
+#initial-content.transition-out {
+  pointer-events: none;
+}
+
+#initial-content.transition-out .header-image {
+  animation: shrinkOut 600ms ease forwards;
+  will-change: transform, opacity;
+}
+
+#initial-content.transition-out .header-image:nth-of-type(2) {
+  animation-delay: 120ms;
+}
+
+#initial-content.transition-out .caption {
+  animation: fadeCaptionOut 400ms ease forwards;
+  will-change: opacity, transform;
+}
+
+@keyframes shrinkOut {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.2);
+  }
+}
+
+@keyframes fadeCaptionOut {
+  0% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-6px); }
+}
+
+
+#alternate-content {
+  opacity: 0;
+  transform: scale(0.85);
+  transform-origin: center;
+  position: relative;
+  z-index: 100;
+}
+
+
+#alternate-content.animate-in {
+  animation: altGrowIn 520ms ease forwards;
+  will-change: transform, opacity;
+}
+
+#alternate-content.animate-out {
+  animation: altGrowOut 380ms ease forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes altGrowIn {
+  0%   { opacity: 0; transform: scale(0.85); }
+  100% { opacity: 1; transform: scale(1);    }
+}
+
+@keyframes altGrowOut {
+  0%   { opacity: 1; transform: scale(1);    }
+  100% { opacity: 0; transform: scale(0.85); }
+}
+
+.footer {
+  padding-top: 45%; 
+  padding-left: 13%;
+  position: fixed;
+}
+
+.link-block {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin: 40px 0;
+  position: relative;
+  z-index: 10; 
+}
+
+.link-image {
+  width: 250px;
+  height: auto;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.link-image:hover {
+  transform: scale(1.1);
+  border-color: #0078d4; 
+}
+
+.hover-text {
+  display: none;
+  text-align: center;
+  margin-top: 8px;
+  font-size: 14px;
+  color: #333;
+}
+
+a:hover .hover-text {
+  display: block;
+}
