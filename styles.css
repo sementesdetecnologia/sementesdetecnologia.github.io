@@ -90,7 +90,6 @@ body {
   text-shadow: 0 0 10px rgba(0, 255, 106, 0.5),
                0 0 20px rgba(120, 236, 116, 0.35),
                0 0 40px rgba(0, 198, 255, 0.25);
-  animation: glowPulse 2200ms ease-in-out infinite alternate;
 }
 
 /* ===== TRANSITIONS ===== */
